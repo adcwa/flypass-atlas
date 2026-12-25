@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#134398" />
-    <title>航迹 · 飞行套餐探索指南 V2.0</title>
+    <title>航迹 · 飞行套餐探索指南 V3.0</title>
     <meta
       name="description"
       content="在中国及世界地图上探索飞行套餐，比较可达城市、票档、预约条件与出行费用。支持下载到本地离线使用。"
@@ -2519,6 +2519,425 @@
           font-size: 23px;
         }
       }
+      .plans {
+        background:
+          radial-gradient(ellipse at 98% 120%, #2a8fde, transparent 62%),
+          linear-gradient(118deg, #132f73, #155bd3);
+        padding: 24px 27px;
+        border: none;
+      }
+      .plans .kicker {
+        margin-bottom: 6px;
+        font-size: 11px;
+      }
+      .plans h2 {
+        font-size: 27px;
+      }
+      .plans .outline {
+        border: 1px solid #ffffff66;
+        color: white;
+        background: #ffffff1c;
+      }
+      #planForm,
+      .pSummary,
+      .pEmpty {
+        padding: 18px 22px;
+      }
+      .planTop,
+      .planDates,
+      .planSwitch,
+      .travelTitle,
+      .costKeys {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .planTop > a,
+      .planSwitch button {
+        margin-left: auto;
+        font-size: 13px;
+      }
+      .planDates {
+        gap: 7px;
+      }
+      .planDates button {
+        min-height: 32px;
+        padding: 4px 12px;
+        font-size: 13px;
+      }
+      .planDates button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .planTop b {
+        margin-right: 5px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px 17px;
+        margin: 15px 0 7px;
+      }
+      .fields label {
+        color: var(--m);
+        font-size: 12px;
+        min-width: 0;
+      }
+      .fields input,
+      .fields select {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: 41px;
+        background: #f9fbff;
+        color: #142944;
+        font-size: 15px;
+        font-weight: 500;
+        border: 1px solid #dbe4ef;
+        border-radius: 9px;
+        padding: 5px 10px;
+        margin-top: 4px;
+      }
+      .planSwitch {
+        gap: 18px;
+        margin: 10px 0 8px;
+      }
+      .planCheck {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .planCheck input {
+        margin: 0;
+        min-height: 16px;
+        width: 16px;
+        accent-color: var(--b);
+      }
+      #planForm p,
+      .pSummary p,
+      .pEmpty p,
+      .travelCard p,
+      .pIdeas p {
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--m);
+        margin: 7px 0 0;
+      }
+      #pMore {
+        border-top: 1px solid var(--l);
+        padding-top: 10px;
+      }
+      .newpage summary {
+        color: var(--b);
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: 550;
+      }
+      .pSummary,
+      .pEmpty {
+        margin-top: 14px;
+        background: #eaf2ff;
+        border: 1px solid #d7e6ff;
+        border-radius: 14px;
+      }
+      .pSummary h3,
+      .pEmpty h3 {
+        font-size: 18px;
+      }
+      .pSummary .planTop,
+      .travelTitle {
+        justify-content: space-between;
+      }
+      .pSummary b {
+        font-size: 18px;
+        color: #145bd0;
+      }
+      .pSummary details {
+        margin-top: 10px;
+      }
+      .pEmpty {
+        background: white;
+      }
+      .plans .outline,
+      .pSummary .outline {
+        border-radius: 9px;
+        padding: 8px 14px;
+      }
+      .pSummary .outline {
+        background: white;
+        color: var(--b);
+        border: 1px solid #cbdcf6;
+      }
+      .pGroup {
+        margin-top: 24px;
+      }
+      .pGroup h3 {
+        font-size: 20px;
+      }
+      .pGroup .infoNote {
+        margin: 3px 0 13px;
+      }
+      .pGroup .muted {
+        font-weight: 400;
+        font-size: 13px;
+      }
+      .planGrid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .travelCard {
+        background: white;
+        padding: 18px 20px 0;
+        border-radius: 16px;
+        border: 1px solid var(--l);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .travelCard:only-child {
+        grid-column: 1/-1;
+      }
+      .travelCard .carrier {
+        line-height: 1.6;
+      }
+      .travelCard .mark {
+        flex-shrink: 0;
+      }
+      .travelCard .bottom {
+        margin: auto -20px 0;
+        padding: 10px 20px;
+      }
+      .tripName,
+      .tripCost b {
+        font-size: 21px;
+        font-weight: 700;
+      }
+      .tripName span,
+      .tripCost b {
+        color: var(--b);
+      }
+      .tripCost {
+        font-size: 13px;
+        text-align: right;
+        color: #087b63;
+      }
+      .travelCard .hint {
+        font-weight: 400;
+        font-size: 12px;
+      }
+      .costbar {
+        height: 7px;
+        margin-top: 4px;
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        background: #f2b356;
+      }
+      .costbar i:first-child {
+        background: #2163de;
+      }
+      .costbar i + i {
+        background: #32bda8;
+      }
+      .costKeys {
+        gap: 5px 16px;
+        font-size: 12px;
+        color: var(--m);
+      }
+      .costKeys span:before {
+        content: "";
+        display: inline-block;
+        height: 8px;
+        width: 8px;
+        background: #2163de;
+        border-radius: 50%;
+        margin-right: 5px;
+      }
+      .costKeys span:nth-child(2):before {
+        background: #32bda8;
+      }
+      .costKeys span:nth-child(3):before {
+        background: #f2b356;
+      }
+      .smallCosts {
+        display: grid;
+        grid-template-columns: auto auto;
+        margin-top: 8px;
+        background: #f4f7fb;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 13px;
+        gap: 3px;
+      }
+      .smallCosts b {
+        text-align: right;
+      }
+      .planExtra {
+        margin-top: 16px;
+      }
+      .planExtra summary {
+        margin-bottom: 10px;
+      }
+      .pIdeas {
+        margin-top: 18px;
+      }
+      .pIdeas .line {
+        margin-top: 14px;
+      }
+      @media (max-width: 930px) {
+        .fields {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .planTop > a,
+        .planSwitch button {
+          margin-left: 0;
+        }
+        .planGrid {
+          grid-template-columns: 1fr;
+        }
+        .planSwitch {
+          gap: 10px;
+        }
+        .plans {
+          padding: 20px;
+        }
+        .planTop {
+          gap: 6px;
+        }
+      }
+      @media (max-width: 610px) {
+        .plans h2 {
+          font-size: 23px;
+        }
+        .plans .outline {
+          min-height: 30px;
+          font-size: 12px;
+          padding: 4px 10px;
+        }
+        .planDates {
+          gap: 7px;
+        }
+        .planDates button {
+          font-size: 12px;
+          min-height: 31px;
+          padding: 5px 9px;
+        }
+        .planTop > a {
+          font-size: 12px;
+        }
+        .fields {
+          gap: 9px;
+        }
+        .fields select,
+        .fields input {
+          font-size: 14px;
+          padding: 3px 6px;
+        }
+        .planSwitch {
+          gap: 8px 14px;
+        }
+        .travelTitle {
+          align-items: flex-start;
+        }
+        .travelCard .muted {
+          font-size: 12px;
+        }
+        .tripName,
+        .tripCost b {
+          font-size: 18px;
+        }
+        .planCheck {
+          font-size: 12px;
+        }
+        #planForm,
+        .pSummary,
+        .pEmpty {
+          padding: 14px;
+        }
+        .travelCard {
+          padding: 14px 14px 0;
+        }
+        .travelCard .bottom {
+          margin: 0 -14px;
+          padding: 10px 14px;
+        }
+        .tripCost {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .travelCard .carrier {
+          font-size: 13px;
+        }
+        .travelCard .carrier .mark {
+          width: 32px;
+          height: 32px;
+        }
+      }
+      @media (min-width: 1031px) and (max-width: 1230px) {
+        .tabs {
+          gap: 12px;
+        }
+        nav {
+          gap: 14px;
+        }
+        .brand small {
+          display: none;
+        }
+        .tabs button {
+          font-size: 13px;
+        }
+        #offlineBtn span {
+          display: none;
+        }
+      }
+      @media (max-width: 610px) {
+        .tabs {
+          gap: 7px;
+          justify-content: space-between;
+        }
+        .tabs button {
+          font-size: 12px;
+          letter-spacing: -0.1px;
+        }
+        .planTop p b {
+          white-space: nowrap;
+        }
+      }
+      @media (max-width: 359px) {
+        .tabs {
+          gap: 5px;
+        }
+        .tabs button {
+          font-size: 11px;
+        }
+      }
+      @media (min-width: 751px) {
+        .heroCopy {
+          top: 11%;
+        }
+        .heroCopy .auditlink {
+          margin-top: 9px;
+        }
+      }
+      @media (min-width: 751px) and (max-width: 1130px) {
+        .heroCopy {
+          top: 7%;
+        }
+        .heroCopy h1 {
+          margin: 6px 0;
+        }
+        .heroCopy .auditlink {
+          min-height: 28px;
+          font-size: 13px;
+          padding: 4px 10px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2532,8 +2951,9 @@
           >航迹<small>FLYPASS</small>
         </button>
         <div class="tabs">
-          <button data-go="explore">套餐探索</button><button data-go="map" class="navMap">航线地图</button
-          ><button data-go="route">航线表</button><button data-go="watch">核验记录</button
+          <button data-go="explore">套餐探索</button><button data-go="plan">假期规划</button
+          ><button data-go="map" class="navMap">航线地图</button><button data-go="route">航线表</button
+          ><button data-go="watch">核验记录</button
           ><button data-go="saved">收藏 <span class="count" id="nFav">0</span></button
           ><button data-go="compare">对比 <span class="count" id="nCmp">0</span></button>
         </div>
@@ -2666,11 +3086,10 @@
           </g>
         </svg>
         <div class="heroCopy">
-          <div class="kicker">FLYPASS 2.0 &nbsp; / &nbsp; 2026 – 27</div>
+          <div class="kicker">FLYPASS 3.0 &nbsp; / &nbsp; 2026 – 27</div>
           <h1>飞行套餐<wbr />探索指南</h1>
-          <p>
-            航司套餐资料库<span>·</span><i style="font-style: normal">查航线，算成本，选出适合你的那一张</i>
-          </p>
+          <p>航司套餐资料库<span>·</span><i style="font-style: normal">按假期、出发地和预算找目的地</i></p>
+          <button class="auditlink" data-go="plan">规划我的假期　→</button>
         </div>
       </div>
       <section id="allFilters">
@@ -2782,9 +3201,13 @@
       </section>
       <section id="results"></section>
       <footer class="row between">
-        <div>航迹 V2.0 · 冬春版 &nbsp; / &nbsp; 资料截至 <span id="asof"></span>　离线资料不显示实时余位</div>
+        <div>航迹 V3.0 · 冬春版 &nbsp; / &nbsp; 资料截至 <span id="asof"></span>　离线资料不显示实时余位</div>
         <div class="row">
-          <button class="quiet" data-go="help">收录口径与备份</button>　<button class="link" data-go="top">
+          <button class="quiet" data-go="help">收录口径与备份</button
+          ><a href="https://flypass-atlas.vercel.app/v2/" target="_blank" rel="noopener">V2.0 存档</a>　<button
+            class="link"
+            data-go="top"
+          >
             返回顶部 ↑
           </button>
         </div>
@@ -3320,6 +3743,571 @@ THIS SOFTWARE.
         render();
       }
       const mapPointer = new Map();
+      // Planning uses the full initial purchase cost. No seat inventory or exchange guarantee.
+      const publicDays = [
+        ["元旦", "01-01", "01-03"],
+        ["春节", "02-05", "02-13"],
+        ["清明", "04-03", "04-05"],
+        ["劳动节", "05-01", "05-05"],
+        ["端午", "06-09", "06-09"],
+        ["中秋", "09-15", "09-15"],
+        ["国庆", "10-01", "10-07"],
+      ].map(([n, a, b]) => [n, "2027-" + a, "2027-" + b]);
+      const midDays = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+      const dayPlus = (a, n) => new Date(Date.parse(a) + n * 864e5).toISOString().slice(0, 10);
+      const makeTrip = () => {
+        const h =
+          publicDays.find((x) => x[0] === "清明" && x[1] >= today) || publicDays.find((x) => x[1] >= today);
+        return {
+          from: "上海",
+          to: "",
+          start: h ? h[1] : dayPlus(today, 14),
+          back: h ? h[2] : dayPlus(today, 16),
+          pax: 2,
+          max: 6000,
+          region: "",
+          mood: "",
+          around: false,
+          rate: 380,
+          daily: 150,
+          cn: 200,
+          over: 900,
+          bag: 0,
+          train: 200,
+          cash: "",
+          returnCost: "",
+          extra: 0,
+          realistic: true,
+          showOld: false,
+          more: false,
+        };
+      };
+      let wish = makeTrip(),
+        planRows = [];
+      const itinerary = {
+        新加坡: "滨海湾散步 · 植物园与街区小吃",
+        哈尔滨: "中央大街到松花江畔 · 预留室内暖身时间",
+        三亚: "海边慢游 · 选择一个海湾住两晚",
+        大理: "古城散步 · 洱海西岸骑行",
+        威海: "环海路看海 · 留出天气机动时间",
+        海口: "骑楼老街散步 · 海边等日落",
+        成都: "人民公园喝茶 · 逛老街吃川菜",
+        昆明: "翠湖漫步 · 滇池看日落",
+        广州: "老西关散步 · 珠江夜景",
+        厦门: "沙坡尾小店 · 环岛路散步",
+        首尔: "景福宫周边散步 · 沿清溪川慢游",
+        东京: "上野看展 · 浅草与隅田川",
+        阿姆斯特丹: "运河区步行 · 博物馆半日",
+        伦敦: "泰晤士河沿岸 · 博物馆与街区",
+        巴黎: "塞纳河左岸 · 博物馆半日",
+        奥克兰: "海港漫步 · 留一天上岛",
+        重庆: "山城步道与江边夜景",
+        北海: "银滩看日落 · 老街觅食",
+        布达佩斯: "多瑙河沿岸 · 城堡山散步",
+        长春: "老建筑漫游 · 净月潭",
+        西双版纳: "热带植物园 · 夜市小吃",
+      };
+      const scenic = (t) =>
+        itinerary[t] ||
+        (snow.includes(t)
+          ? "冬季景观 · 出行前核对天气与开放情况"
+          : warm.includes(t)
+            ? "暖冬慢游 · 以一个街区为中心探索"
+            : "先选一个核心街区 · 为往返交通留出时间");
+      function tripLength(f, t) {
+        const rad = Math.PI / 180,
+          [a, b] = geo[f],
+          [c, d] = geo[t];
+        return (
+          6371 *
+          Math.acos(
+            Math.max(
+              -1,
+              Math.min(
+                1,
+                Math.sin(b * rad) * Math.sin(d * rad) +
+                  Math.cos(b * rad) * Math.cos(d * rad) * Math.cos((a - c) * rad),
+              ),
+            ),
+          )
+        );
+      }
+      const field = (key, label, items, first) =>
+        "<label>" +
+        label +
+        '<select id="p-' +
+        key +
+        '" name="' +
+        key +
+        '">' +
+        (first ? opt("", first, !wish[key]) : "") +
+        items.map((k) => opt(k, k, wish[key] === k)).join("") +
+        "</select></label>";
+      const numBox = (key, label, min = 0, max = 1000000, opt = false) =>
+        "<label>" +
+        label +
+        '<input id="p-' +
+        key +
+        '" name="' +
+        key +
+        '" value="' +
+        esc(wish[key]) +
+        '" type="number" step="1" min="' +
+        min +
+        '" max="' +
+        max +
+        '" ' +
+        (opt ? 'placeholder="选填"' : "required") +
+        "></label>";
+      const check = (key, label) =>
+        '<label class="planCheck"><input type="checkbox" name="' +
+        key +
+        '" ' +
+        (wish[key] ? "checked" : "") +
+        ">" +
+        label +
+        "</label>";
+      const tripDates = () =>
+        publicDays
+          .map(
+            ([n, a, b], i) =>
+              '<button type="button" data-plan="holiday" data-h="' +
+              i +
+              '" class="chip ' +
+              (a === wish.start && b === wish.back ? "active" : "") +
+              '" ' +
+              (a < today ? "disabled" : "") +
+              ">" +
+              n +
+              " · " +
+              (1 + midDays(a, b)) +
+              " 天</button>",
+          )
+          .join("");
+      function planRender() {
+        const origin = uniq(["上海", ...sortCN(uniq(routes.filter((r) => !r.stub).map((r) => r.f)))]),
+          cities = sortCN(uniq(routes.filter((r) => !r.stub).map((r) => r.t)));
+        $("results").innerHTML =
+          `<div class="sectionHead plans"><div><div class="kicker">FLYPASS　/　TRIP PLANNER</div><h2>这次假期，去哪里？</h2><p>选择往返日期，按全程预算比较目的地和购票方式。</p></div>${today <= "2027-01-01" ? '<button class="outline" data-plan="sample">试算上海元旦出行 ' + ic("arrow") + "</button>" : ""}</div>
+ <form id="planForm" class="shelf"><div class="planTop"><b>2027 假期</b><div class="planDates" id="pDates">${tripDates()}</div><a target="_blank" rel="noopener noreferrer" href="https://chinajob.mohrss.gov.cn/h5/c/2026-11-09/635850.shtml">放假安排 ${ic("out")}</a></div>
+ <div class="fields">${field("from", "从哪里出发", origin)}${field("to", "想去哪里", cities, "探索全部")}
+ <label>出发日期<input name="start" type="date" id="p-start" required min="${today}" value="${esc(wish.start)}"></label><label>返程日期<input type="date" id="p-back" name="back" required min="${today}" value="${esc(wish.back)}"></label>
+ ${numBox("pax", "成人数", 1, 12)}${numBox("max", "同行总预算 / 元", 1, 10000000)}
+ ${field("region", "目的地范围", ["国内", "国际"], "不限")}${field("mood", "旅行偏好", ["冰雪旅行", "冬季避寒"], "随心探索")}
+ </div>
+ <div class="planSwitch">${wish.from === "上海" ? check("around", "也看杭州、宁波、南京、无锡出发") : ""}${check("realistic", "优先轻松行程")}${check("showOld", "另列往期持卡参考")}<button type="button" class="link" data-plan="clear">恢复默认</button></div>
+ <details id="pMore" ${wish.more ? "open" : ""}><summary>调整预算假设与普通票比价</summary>
+ <div class="fields">${numBox("rate", "每间每晚房价")}${numBox("daily", "餐饮与市内交通 / 人天")}${numBox("cn", "国内税费 / 人程")}${numBox("over", "国际税费 / 人程")}${numBox("bag", "额外行李 / 人程")}${numBox("train", "异地往返接驳 / 人")}${numBox("extra", "全组其他费用")}${numBox("cash", "普通票含税往返 / 人", 1, 1000000, true)}${numBox("returnCost", "自购返程含税含行李 / 人", 1, 1000000, true)}</div>
+ <p>单位均为人民币。价格只用于试算。按每间最多两人、住宿晚数等于行程天数减一估算。税费按去回各一程预留，已含税不加收。行李按全程需额外支付的部分填写。签证、门票等请计入其他费用。普通票须含税和行李，选定一个目的地后用于同一出发城市比价。若去程卡缺少返向依据，可填好自己的返程报价，单列组合方案。更换目的地或日期后需重填报价。</p></details>
+ <p>计划按成人计算，使用未拆分的整份购卡支出。假期、时刻、舱位、最低价余量和节日限制均需下单前再确认。</p></form><div id="pOutput" aria-live="polite"></div>`;
+        planRefresh();
+      }
+      function pickTrips(w) {
+        const days = 1 + midDays(w.start, w.back),
+          rooms = Math.ceil(w.pax / 2),
+          stay = rooms * w.rate * (days - 1),
+          daily = w.daily * w.pax * days;
+        const base = stay + daily + w.extra,
+          remaining = Math.floor((w.max - base) / w.pax);
+        const from = new Set([
+          w.from,
+          ...(w.from === "上海" && w.around ? ["杭州", "宁波", "南京", "无锡"] : []),
+        ]);
+        const options = [],
+          ideas = new Map(),
+          skipped = { date: 0, direction: 0, length: 0, pax: 0, budget: 0 };
+        let bestOver = Infinity;
+        const match = (t) =>
+          (!w.to || w.to === t) && (!w.mood || (w.mood === "冰雪旅行" ? snow : warm).includes(t));
+        const blocked = (o, d) => o.blocked?.some(([a, b]) => a <= d && b >= d);
+        const valid = (o, r, d) => inMarket(o, r, d) && !(o.saleStart && o.saleStart > today);
+        const tooFar = (f, t) => {
+          let km = tripLength(f, t);
+          return w.realistic && days < (km > 8300 ? 6 : km > 4800 ? 5 : km > 2700 ? 3 : 2);
+        };
+        for (const r of routes) {
+          const o = byid(r.id);
+          if (
+            r.stub ||
+            !from.has(r.f) ||
+            r.t === w.from ||
+            !match(r.t) ||
+            r.v === "亲子版" ||
+            (w.region && w.region !== o.scope) ||
+            o.category === "附加权益" ||
+            r.p == null
+          )
+            continue;
+          if (
+            r.level === net &&
+            r.f === w.from &&
+            !ended(o) &&
+            valid(o, r, w.start) &&
+            valid(o, r, w.back) &&
+            !tooFar(r.f, r.t)
+          )
+            ideas.set(r.t, r);
+          if (r.level !== pair || o.eligible === false || o.stop) continue;
+          if (w.pax < (o.minPax || 1)) {
+            skipped.pax++;
+            continue;
+          }
+          if (tooFar(r.f, r.t)) {
+            skipped.length++;
+            continue;
+          }
+          if (
+            !valid(o, r, w.start) ||
+            (trip(r) && blocked(o, w.back)) ||
+            (trip(r) && !o.departOnly && o.key !== "i0" && !o.sample && !valid(o, r, w.back)) ||
+            (o.sample && (!o.duration || o.duration !== days)) ||
+            (o.key === "i0" && days > 365)
+          ) {
+            skipped.date++;
+            continue;
+          }
+          const legs = trip(r)
+            ? [r]
+            : [
+                r,
+                routes.find(
+                  (q) =>
+                    q.f === r.t &&
+                    q.t === r.f &&
+                    q.id === r.id &&
+                    q.v === r.v &&
+                    q.n === r.n &&
+                    q.level === pair &&
+                    valid(o, q, w.back) &&
+                    (r.n === 1 || q.p === r.p),
+                ),
+              ];
+          const manual = !legs.at(-1) && w.returnCost && w.to === r.t && w.from === r.f && !o.batch;
+          if (!legs.at(-1) && !manual) {
+            skipped.direction++;
+            continue;
+          }
+          if (manual) legs.pop();
+          const journeys = manual ? 1 : 2,
+            returnPrice = manual ? w.pax * w.returnCost : 0;
+          const calc =
+            (r.p + (legs.length === 2 && r.n === 1 ? legs[1].p : 0) + (r.id === 6 ? 266 * journeys : 0)) *
+            w.pax;
+          const taxes = o.tax === "已含税费" ? 0 : (o.int ? w.over : w.cn) * journeys * w.pax,
+            bags = w.bag * journeys * w.pax,
+            transfer = r.f === w.from ? 0 : w.train * w.pax,
+            air = calc + taxes + bags + transfer + returnPrice;
+          const total = air + base;
+          const type = manual
+            ? "自购返程"
+            : o.batch
+              ? "持卡参考"
+              : o.evidence !== "官方"
+                ? "渠道待核"
+                : o.category === "直购比价"
+                  ? "直购比价"
+                  : "官方套餐";
+          if (total > w.max) {
+            if (!o.batch) {
+              skipped.budget++;
+              bestOver = Math.min(total, bestOver);
+            }
+            continue;
+          }
+          let method = manual
+            ? "按整卡支付去程，返程使用你的报价"
+            : trip(r)
+              ? o.key === "i0"
+                ? "每人购两套往返，本次使用一套"
+                : o.category === "直购比价"
+                  ? "含税往返起价"
+                  : "每人一份往返"
+              : r.n === 1
+                ? "同产品去回各买一张单程票"
+                : r.id === 6
+                  ? "资格费加两程各 266 元"
+                  : "每人购买整卡，本次使用两程";
+          options.push({
+            r,
+            o,
+            total,
+            days,
+            calc,
+            taxes,
+            bags,
+            transfer,
+            stay,
+            daily,
+            air,
+            rooms,
+            method,
+            type,
+            legs,
+            returnPrice,
+          });
+        }
+        options.sort((a, b) => a.total - b.total || tripLength(a.r.f, a.r.t) - tripLength(b.r.f, b.r.t));
+        return { options, ideas, skipped, bestOver, base, remaining, days, stay, daily, rooms };
+      }
+      function tripCard(x) {
+        const { o, r, calc, taxes, bags, transfer, stay, daily, air, method, type, total, legs } = x;
+        const diff = wish.to && wish.cash && r.f === wish.from ? wish.pax * wish.cash - air : null;
+        const warning = o.batch
+          ? "仅供已持卡者回看整笔成本。先核实自己的订单是否仍可预约。"
+          : o.evidence !== "官方"
+            ? "仅有渠道记录，销售、税费、节日限制及可兑库存待核。"
+            : o.sample
+              ? "仅适用所示团期和天数，需二次确认，可能补差。"
+              : o.departOnly
+                ? "按出发日判断，需核实返程条件与指定航班。"
+                : "需再次确认可购状态和往返余位。";
+        const extra =
+          (x.returnPrice ? "返程 " + money(x.returnPrice) + " 为手动报价，需另购。" : "") +
+          (r.f !== wish.from ? "从" + wish.from + "出发，另计往返" + r.f + "的接驳。" : "") +
+          (o.key === "i0" ? "时限只约束首段。" : "") +
+          (r.id === 6 ? "仅可提前 3 至 30 天查票。" : "");
+        return `<article class="travelCard"><div class="travelTitle"><div><div class="tripName">${r.f} <span>⇄</span> ${r.t}</div><div class="muted">${scenic(r.t)}</div></div><div class="tripCost"><b>${money(total)}</b><div>余 ${money(wish.max - total)}</div></div></div>
+ <div class="carrier">${mark(o)}<div>${o.air} · ${o.name}<div class="hint">${r.v}　${method}</div></div></div>
+ <div class="costbar" title="交通、住宿及餐饮等支出占比"><i style="width:${(100 * air) / total}%"></i><i style="width:${(100 * stay) / total}%"></i></div>
+ <div class="costKeys"><span>往返交通 ${money(air)}</span><span>住宿 ${money(stay)}</span><span>餐饮等 ${money(daily + wish.extra)}</span></div>
+ <p>${extra + warning}</p>${diff !== null ? "<p>与填写的普通票相比，" + (diff === 0 ? "交通支出相同" : (diff > 0 ? "少" : "多") + "付 " + money(Math.abs(diff))) + "。</p>" : ""}
+ <details><summary>查看试算过程与限制</summary><div class="smallCosts">${[
+   ["购票或购卡及兑换", calc],
+   ["另购返程", x.returnPrice],
+   ["预留税费", taxes],
+   ["额外行李", bags],
+   ["往返接驳", transfer],
+   [x.rooms + " 间房 × " + (x.days - 1) + " 晚", stay],
+   ["餐饮与市内交通", daily],
+   ["其他费用", wish.extra],
+   ["人均约", Math.ceil(total / wish.pax)],
+ ]
+   .map(([k, v]) => "<span>" + k + "</span><b>" + money(v) + "</b>")
+   .join("")}</div>
+ <p>${o.bad}</p><p>${windowInfo(o)}　${leadText(o)}</p><p>${x.returnPrice ? "去程列明，返程自行购买。" : legs.length > 1 ? "资料分别列明 " + label(r) + " 和 " + label(legs[1]) + "。" : "按往返产品计算。"}${o.warn || ""}</p>${links(o.src)}</details>
+ <div class="bottom"><button class="link" data-plan="pin" data-idr="${rid(r)}">${ic("pin")}查看航线</button><button class="link" data-go="detail" data-r="${rid(r)}">查原始规则 ${ic("arrow")}</button></div></article>`;
+      }
+      function planGroup(rows, title, sub) {
+        if (!rows.length) return "";
+        const primary = [],
+          other = [],
+          visited = new Set();
+        for (let x of rows) {
+          if (visited.has(x.r.t)) other.push(x);
+          else primary.push(x);
+          visited.add(x.r.t);
+        }
+        const grid = (rs) => '<div class="planGrid">' + rs.map(tripCard).join("") + "</div>";
+        return (
+          '<section class="pGroup"><h3>' +
+          title +
+          ' <span class="muted">' +
+          primary.length +
+          ' 个目的地</span></h3><p class="infoNote">' +
+          sub +
+          "</p>" +
+          grid(primary.slice(0, 6)) +
+          (primary.length > 6 || other.length
+            ? '<details class="planExtra"><summary>更多目的地和备选票档（' +
+              (rows.length - Math.min(6, primary.length)) +
+              "）</summary>" +
+              grid(primary.slice(6).concat(other)) +
+              "</details>"
+            : "") +
+          "</section>"
+        );
+      }
+      function planRefresh() {
+        const out = $("pOutput"),
+          f = $("planForm");
+        planRows = [];
+        $("pDates").innerHTML = tripDates();
+        if (
+          !f.checkValidity() ||
+          wish.back < wish.start ||
+          !Number.isFinite(midDays(wish.start, wish.back)) ||
+          midDays(wish.start, wish.back) > 365 ||
+          wish.from === wish.to
+        ) {
+          out.innerHTML =
+            '<div class="panel">请检查出发地和目的地、人数、金额与往返日期。请选择不同城市，返程应在出发当天至 365 天内，出发不早于 ' +
+            today +
+            "。</div>";
+          return;
+        }
+        const res = pickTrips(wish),
+          { options: opts, days, remaining, base, bestOver, skipped, ideas } = res,
+          by = (k) => opts.filter((x) => x.type === k),
+          main = by("官方套餐"),
+          direct = by("直购比价"),
+          channels = by("渠道待核"),
+          combos = by("自购返程"),
+          previous = by("持卡参考");
+        planRows = [...main, ...direct, ...channels, ...combos, ...(wish.showOld ? previous : [])];
+        const count = uniq([...main, ...direct].map((x) => x.r.t)).length;
+        const written =
+          wish.to && wish.cash
+            ? "<p>按你填写的 " +
+              wish.from +
+              " ⇄ " +
+              wish.to +
+              " 普通票计算，整趟约 " +
+              money(wish.cash * wish.pax + base) +
+              "，" +
+              (wish.cash <= remaining ? "在预算内。" : "已超出预算。") +
+              "此项为手动输入，航班和价格自核。</p>"
+            : wish.cash
+              ? "<p>选择一个具体目的地后再对比普通票。</p>"
+              : "";
+        const stats = `<section class="pSummary"><div class="planTop"><div><h3>${wish.from}出发　${days} 天 ${days - 1} 晚 · ${wish.pax} 人</h3><p>住宿、餐饮及其他预留 ${money(base)}　${remaining >= 0 ? "每人往返交通最多 <b>" + money(remaining) + "</b>" : "出行前已超出预算 " + money(base - wish.max)}</p></div>${planRows.length ? '<button class="outline" data-plan="save">' + ic("file") + "导出方案</button>" : ""}</div>${written}
+ <p>${count ? "有 " + count + " 个目的地找到预算内的官方报价依据，按类型和总价排列。" : "没有符合条件且有官方报价依据的方案。"}${!count && Number.isFinite(bestOver) ? " 在通过日期初筛的官方和渠道档位中，最低估算为 " + money(bestOver) + "。" : ""}</p>
+ <details><summary>哪些条件影响了结果？</summary><p>按记录档位统计，日期或提前期不符 ${skipped.date} 档，人数不足 ${skipped.pax} 档，缺少同卡返向依据 ${skipped.direction} 档，时间偏紧 ${skipped.length} 档，非往期报价超预算 ${skipped.budget} 档。历史示例、未定价方向和附加权益不进入计算。对同一目的地先展示该组中费用较低的方案。</p><p>轻松行程按近似直线距离筛选。往返至少 2 天，超过 2,700、4,800 和 8,300 公里分别预留至少 3、5 和 6 天。此项可关闭。分段行程、跨时区及实际起降时刻仍需核对。冰雪与避寒按目的地特色筛选，不预测天气。</p></details></section>`;
+        const clues = ideas.size
+          ? `<section class="panel pIdeas"><h3>还可以查这些城市</h3><p>以下是普通航网线索。去回两程的套餐适用性均待核，未计为预算内方案。点城市查看相应的航网与规则。</p><div class="line">${[...ideas].map(([city, r]) => '<button class="tag" data-go="detail" data-r="' + rid(r) + '">' + city + " ↗</button>").join("")}</div></section>`
+          : "";
+        const emptyTip = !planRows.length
+          ? '<div class="pEmpty"><h3>试试调整查询条件</h3><p>可以放宽目的地、换一个日期，或先看这段时间能查到的航线。' +
+            (previous.length ? "还有 " + previous.length + " 个往期持卡档位可单独查看。" : "") +
+            '</p><div class="line"><button class="link" data-plan="search">查看去程资料 →</button>' +
+            (previous.length ? '<button class="link" data-plan="show">展开持卡参考</button>' : "") +
+            "</div></div>"
+          : "";
+        out.innerHTML =
+          stats +
+          planGroup(main, "有官方规则的套餐", "日期与购买门槛初筛通过。下单前核对价格、余位和出票条件。") +
+          planGroup(direct, "直接购票比价", "这里是普通机票的公开促销起价，单独列出供参考。") +
+          planGroup(
+            channels,
+            "渠道报价待核",
+            "只用于找到值得复查的方向。先确认商品仍可购买，再查去回程是否能同时兑换。",
+          ) +
+          planGroup(
+            combos,
+            "去程套餐 + 自购返程",
+            "仅适用手动输入的返程价格。去程整卡成本计入本次，需分别确认两个方向。",
+          ) +
+          emptyTip +
+          clues +
+          (wish.showOld
+            ? planGroup(previous, "往期持卡参考", "以下产品仅供持有对应批次的人回看成本，未确认新购。")
+            : "");
+      }
+      function exportPlans() {
+        const all = [
+          [
+            "资料日期",
+            "类别",
+            "出发",
+            "返程",
+            "人数",
+            "预算",
+            "家乡",
+            "航班始发",
+            "目的地",
+            "航司",
+            "产品",
+            "档位",
+            "购票及兑换",
+            "另购返程",
+            "预留税费",
+            "行李",
+            "接驳",
+            "住宿",
+            "餐饮及交通",
+            "其他",
+            "估算总额",
+            "余量未核",
+            "来源",
+          ],
+          ...planRows.map((x) => [
+            db.asof,
+            x.type,
+            wish.start,
+            wish.back,
+            wish.pax,
+            wish.max,
+            wish.from,
+            x.r.f,
+            x.r.t,
+            x.o.air,
+            x.o.name,
+            x.r.v,
+            x.calc,
+            x.returnPrice,
+            x.taxes,
+            x.bags,
+            x.transfer,
+            x.stay,
+            x.daily,
+            wish.extra,
+            x.total,
+            x.o.warn || x.o.bad,
+            x.o.src.map((k) => ref[k][1]).join(" "),
+          ]),
+        ];
+        download(
+          "航迹-假期规划-" + wish.start + ".csv",
+          "\uFEFF" +
+            all.map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n"),
+          "text/csv;charset=utf-8",
+        );
+      }
+      document.addEventListener("input", (e) => {
+        const t = e.target;
+        if (!t.closest("#planForm")) return;
+        wish[t.name] =
+          t.type === "checkbox" ? t.checked : t.type === "number" && t.value !== "" ? Number(t.value) : t.value;
+        wish.more = $("pMore").open;
+        if (["from", "to", "start", "back"].includes(t.name)) {
+          wish.cash = "";
+          wish.returnCost = "";
+          $("p-cash").value = "";
+          $("p-returnCost").value = "";
+        }
+        if (t.name === "from" || t.name === "to") {
+          wish.cash = "";
+          if (t.name === "from") wish.around = false;
+          planRender();
+          return;
+        }
+        planRefresh();
+      });
+      document.addEventListener("click", (e) => {
+        const el = e.target.closest("[data-plan]");
+        if (!el) return;
+        const { plan, h, idr } = el.dataset;
+        if (plan === "save") return exportPlans();
+        if (plan === "show") wish.showOld = true;
+        if (plan === "holiday") {
+          wish.start = publicDays[h][1];
+          wish.back = publicDays[h][2];
+          wish.cash = "";
+          wish.returnCost = "";
+        }
+        if (plan === "clear") wish = makeTrip();
+        if (plan === "sample") {
+          wish = makeTrip();
+          wish.start = "2027-01-01";
+          wish.back = "2027-01-03";
+          wish.around = true;
+        }
+        if (plan === "pin" || plan === "search") {
+          reset();
+          let r = routes[idr];
+          $("origin").value = r ? r.f : wish.from;
+          $("dest").value = r ? r.t : wish.to;
+          $("date").value = wish.start;
+          if (r) {
+            $("scope").value = byid(r.id).scope;
+            $("air").value = byid(r.id).air;
+            filter();
+            enterMap();
+          } else navTo("route");
+          return;
+        }
+        planRender();
+      });
+
       function initMap() {
         const svg = $("atlasMap");
         if (!svg) return;
@@ -4054,6 +5042,15 @@ THIS SOFTWARE.
       }
       const nPairs = (a) => uniq(a.map((r) => r.f + "|" + r.t)).length;
       function render() {
+        const wantHash = ["watch", "map", "plan"].includes(page) ? "#" + page : "";
+        if (!window.firstRenderDone) {
+          window.firstRenderDone = true;
+        } else if (location.hash !== wantHash) {
+          try {
+            history.replaceState(null, "", location.pathname + location.search + wantHash);
+          } catch {}
+        }
+
         document.body.classList.toggle("newpage", ["watch", "plan"].includes(page));
 
         document.body.classList.toggle("mapPage", page === "map");
@@ -4591,7 +5588,7 @@ THIS SOFTWARE.
         showModal(
           '<div class="modalHead"><h3>使用指南与收录口径</h3><span class="grow"></span><button class="icon" aria-label="关闭" data-go="close">' +
             ic("close") +
-            '</button></div><div class="modal"><section class="panel"><h3>从行程出发</h3><p>航线地图默认从上海开始。点击标记选择城市，选择目的地后可查看匹配的价格、核对反向航程或更换出发地。地图与列表共用筛选条件，点击重置可清除。用加减键、拖动或双指调整视野。</p><p>地图采用近似城市坐标。西双版纳、巴厘岛、日喀则定日分别参考景洪、登巴萨和协格尔。地图示意城市连接，不提供机场定位或导航。下载离线版仅包含公共资料，个人记录请另行备份。</p><p>① 选出发地、目的地和去程日，结果即时刷新。用空格组合多个关键词，例如「上海 成都」「南航 伦敦」。机场代码只作城市别名，实际机场以订单为准。</p><p>② 在更多筛选里选人数、总预算和套餐类型。切到航线查询，逐条查看同一方向的不同报价，点击导出图标可保存筛选结果。</p><p>③ 选最多 4 款对比，点套餐名试算。先查返程，再确认去程、同行余位和最终结算价。可在详情中记录核价结果。</p></section><section class="panel"><h3>如何核对资料？</h3><p>收录范围包括中国出发可查的飞行套餐、抵扣权益和直购比价。核验页列出每条记录的证据与时限，不保证覆盖所有渠道。无明确城市对或逐条价格的资料只进入产品库。</p><p>筛选日期按当前上海日期计算，过滤明确失效的记录，期限未知的仍需确认。实际出票还需要核实余位、双人同班、返程和行李。地图中的航网待查与历史示例仅供查票。</p><p>按每个乘机人单独购卡，亲子套餐按一大一小一份。不同日期、方向和舱位请核对最终支付金额。涉及高额预存、会员和抵扣券的产品不作为票面金额参与行程规划。</p></section>' +
+            '</button></div><div class="modal"><section class="panel"><h3>从行程出发</h3><p>航线地图默认从上海开始。点击标记选择城市，选择目的地后可查看匹配的价格、核对反向航程或更换出发地。地图与列表共用筛选条件，点击重置可清除。用加减键、拖动或双指调整视野。</p><p>地图采用近似城市坐标。西双版纳、巴厘岛、日喀则定日分别参考景洪、登巴萨和协格尔。地图示意城市连接，不提供机场定位或导航。下载离线版仅包含公共资料，个人记录请另行备份。</p><p>① 选出发地、目的地和去程日，结果即时刷新。用空格组合多个关键词，例如「上海 成都」「南航 伦敦」。机场代码只作城市别名，实际机场以订单为准。</p><p>② 在更多筛选里选人数、总预算和套餐类型。切到航线查询，逐条查看同一方向的不同报价，点击导出图标可保存筛选结果。</p><p>③ 选最多 4 款对比，点套餐名试算。先查返程，再确认去程、同行余位和最终结算价。可在详情中记录核价结果。</p></section><section class="panel"><h3>用假期规划比较整趟费用</h3><p>点假期或输入任意往返日期，调整人数、预算和偏好。试算包含整份购卡、兑换加价、预留税费、额外行李、接驳、住宿、餐饮与其他支出。展开预算假设可修改金额或填写普通票及自购返程报价。官方、渠道、自购组合和已持卡结果分开显示。只有航网的城市可点进详情核对。</p></section><section class="panel"><h3>如何核对资料？</h3><p>收录范围包括中国出发可查的飞行套餐、抵扣权益和直购比价。核验页列出每条记录的证据与时限，不保证覆盖所有渠道。无明确城市对或逐条价格的资料只进入产品库。</p><p>筛选日期按当前上海日期计算，过滤明确失效的记录，期限未知的仍需确认。实际出票还需要核实余位、双人同班、返程和行李。地图中的航网待查与历史示例仅供查票。</p><p>按每个乘机人单独购卡，亲子套餐按一大一小一份。不同日期、方向和舱位请核对最终支付金额。涉及高额预存、会员和抵扣券的产品不作为票面金额参与行程规划。</p></section>' +
             backup() +
             '<section class="panel"><h3>资料索引 · 联网打开</h3>' +
             links(Object.keys(ref)) +
@@ -4716,7 +5713,7 @@ THIS SOFTWARE.
         if (go === "archive") return archive();
         if (go === "map") return enterMap();
         if (go === "offline")
-          return download("航迹-飞行套餐探索指南-v2.0.html", pageSrc, "text/html;charset=utf-8");
+          return download("航迹-飞行套餐探索指南-v3.0.html", pageSrc, "text/html;charset=utf-8");
         if (["explore", "route", "compare", "saved", "home"].includes(go)) {
           if (go === "home" || go === "saved") {
             reset();
